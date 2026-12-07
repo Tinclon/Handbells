@@ -59,10 +59,16 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 	this.animation = null;
 
 	this.spawn = () => {
+		// Lay the columns out inside the goal bar's border, not the whole viewport.
+		const goal = document.getElementById("goal");
+		const laneX = goal.getBoundingClientRect().left + goal.clientLeft;
+		const laneW = goal.clientWidth;
+		const px = pct => pct / 100 * laneW;
+
 		const note = document.createElement("div");
 		note.setAttribute("class", "note");
 		note.setAttribute("style",
-			`min-width:${width}%;max-width:${width}%;z-index:${id};left:${left}%;` +
+			`min-width:${px(width)}px;max-width:${px(width)}px;z-index:${id};left:${laneX + px(left)}px;` +
 			`background-color:rgb(${color});`);
 		note.innerHTML = name ? name : tone.toUpperCase();
 		document.getElementById("canvas").appendChild(note);
