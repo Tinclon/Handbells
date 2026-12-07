@@ -32,10 +32,16 @@ const unSpeaker = "&#128263;";	 // 🔇
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 // Timing (ms). A note falls for FALL_MS and reaches the goal line at HIT_MS.
-// These must match the offsets (0.45) in Note.spawn's keyframes.
+// HIT_MS must match the 0.45 offset in STOPS below.
 const FALL_MS = 3500;
 const HIT_MS = 1575;
 const TICK_MS = 25;
+
+// Fall profile: [offset through the fall, opacity, y as a fraction of viewport height].
+// The note starts 100px above the top edge.
+const STOPS = [[0.00, 0.5, null], [0.40, 0.5, 0.40], [0.45, 1.0, 0.55], [0.70, 1.0, 0.55], [1.00, 0.0, 0.55]];
+
+const tablet = window.matchMedia("only screen and (min-device-width:768px) and (max-device-width:1024px)");
 
 const activeNotes = new Set();   // notes currently on screen
 const oscillators = new Set();   // tones scheduled or sounding
@@ -52,47 +58,95 @@ let showRecurrence = localStorage.getItem("showRecurrence") === "true";
 // context is suspended, so pausing audio pauses everything derived from it.
 const songTimeMs = () => (audioCtx.currentTime - songStart) * 1000;
 
+// A viewport-sized canvas that draws only the falling notes. The controls,
+// title and bell guide stay DOM, so the canvas ignores pointer events.
+const noteCanvas = document.createElement("canvas");
+noteCanvas.setAttribute("style", "position:fixed;left:0;top:0;pointer-events:none;z-index:1;");
+document.body.appendChild(noteCanvas);
+const g = noteCanvas.getContext("2d");
+let vw = 0, vh = 0;
+let laneX = 0, laneW = 0;   // horizontal span of the goal bar's inner area, in px
+
+const resizeCanvas = () => {
+	const dpr = window.devicePixelRatio || 1;
+	vw = document.documentElement.clientWidth;
+	vh = document.documentElement.clientHeight;
+	noteCanvas.width = Math.round(vw * dpr);
+	noteCanvas.height = Math.round(vh * dpr);
+	noteCanvas.style.width = vw + "px";
+	noteCanvas.style.height = vh + "px";
+	g.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+	// Lay the columns out inside the goal bar so notes never spill past its border.
+	const goal = document.getElementById("goal");
+	laneX = goal ? goal.getBoundingClientRect().left + goal.clientLeft : 0;
+	laneW = goal ? goal.clientWidth : vw;
+};
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// Opacity and y position (px) at progress p (0..1) through the fall.
+const pose = p => {
+	const y = i => STOPS[i][2] === null ? -100 : STOPS[i][2] * vh;
+	for (let i = 1; i < STOPS.length; i++) {
+		if (p <= STOPS[i][0]) {
+			const f = (p - STOPS[i - 1][0]) / (STOPS[i][0] - STOPS[i - 1][0]);
+			return {
+				opacity: STOPS[i - 1][1] + (STOPS[i][1] - STOPS[i - 1][1]) * f,
+				y: y(i - 1) + (y(i) - y(i - 1)) * f,
+			};
+		}
+	}
+	return { opacity: 0, y: y(STOPS.length - 1) };
+};
+
+const render = () => {
+	g.clearRect(0, 0, vw, vh);
+	const height = tablet.matches ? 60 : 100;
+	g.font = `${tablet.matches ? 48 : 64}px serif`;
+	g.textAlign = "center";
+	g.textBaseline = "middle";
+	g.lineJoin = "round";
+	g.lineWidth = 3;
+	g.strokeStyle = "black";
+	g.fillStyle = "white";
+	g.letterSpacing = "5px";
+
+	const now = songTimeMs();
+	activeNotes.forEach(note => {
+		const p = (now - note.start) / FALL_MS;
+		if (p >= 1) {
+			activeNotes.delete(note);
+		} else if (p >= 0) {
+			note.draw(pose(p), height);
+		}
+	});
+	requestAnimationFrame(render);
+};
+requestAnimationFrame(render);
+
 // start: ms into the song at which the note appears at the top.
-function Note(id, tone, color, name, freq, duration, width, left, start) {
+function Note(tone, color, name, freq, duration, width, left, start) {
 	this.start = start;
-	this.element = null;
-	this.animation = null;
+	const label = name ? name : tone.toUpperCase();
 
 	this.spawn = () => {
-		// Lay the columns out inside the goal bar's border, not the whole viewport.
-		const goal = document.getElementById("goal");
-		const laneX = goal.getBoundingClientRect().left + goal.clientLeft;
-		const laneW = goal.clientWidth;
-		const px = pct => pct / 100 * laneW;
-
-		const note = document.createElement("div");
-		note.setAttribute("class", "note");
-		note.setAttribute("style",
-			`min-width:${px(width)}px;max-width:${px(width)}px;z-index:${id};left:${laneX + px(left)}px;` +
-			`background-color:rgb(${color});`);
-		note.innerHTML = name ? name : tone.toUpperCase();
-		document.getElementById("canvas").appendChild(note);
-		this.element = note;
-
-		const h = document.documentElement.clientHeight;
-		const at = y => `translateY(${y}px)`;
-		this.animation = note.animate([
-			{ offset: 0.00, opacity: 0.5, transform: at(-100) },
-			{ offset: 0.40, opacity: 0.5, transform: at(h * 0.40) },
-			{ offset: 0.45, opacity: 1.0, transform: at(h * 0.55) },
-			{ offset: 0.70, opacity: 1.0, transform: at(h * 0.55) },
-			{ offset: 1.00, opacity: 0.0, transform: at(h * 0.55) },
-		], { duration: FALL_MS, easing: "linear", fill: "forwards" });
-		this.animation.onfinish = this.erase;
-		this.sync();
 		activeNotes.add(this);
 		this.scheduleTone();
 	};
 
-	// Align the animation with the audio clock, then play (unless paused).
-	this.sync = () => {
-		this.animation.currentTime = songTimeMs() - this.start;
-		paused ? this.animation.pause() : this.animation.play();
+	this.draw = ({ opacity, y }, height) => {
+		const x = laneX + left / 100 * laneW;
+		const w = width / 100 * laneW;
+		g.globalAlpha = opacity;
+		g.fillStyle = `rgb(${color})`;
+		g.beginPath();
+		g.roundRect(x, y, w, height, height / 2);
+		g.fill();
+		g.fillStyle = "white";
+		g.strokeText(label, x + w / 2, y + height / 2);
+		g.fillText(label, x + w / 2, y + height / 2);
+		g.globalAlpha = 1;
 	};
 
 	// Schedule the tone on the audio clock so it lands exactly on the goal line.
@@ -119,11 +173,7 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 		oscillator.stop(end + 0.05);
 	};
 
-	this.erase = () => {
-		activeNotes.delete(this);
-		this.animation && this.animation.cancel();
-		this.element && this.element.remove();
-	};
+	this.erase = () => activeNotes.delete(this);
 }
 
 
@@ -298,7 +348,7 @@ function Song(title, song, tempo, tempoBeat) {
 						line[part].forEach((note, noteIndex) => {
 							const ms = ((note.d * tempoBeat) * (60 / tempo)) * 1000;
 							if (note.n !== "r") {
-								notes.push(new Note((lineIndex * 1000) + noteIndex, note.n, Bells[note.n].color,
+								notes.push(new Note(note.n, Bells[note.n].color,
 									Bells[note.n].name, Bells[note.n].freq, ms, width, left, noteOffset));
 							}
 							noteOffset += ms;
@@ -352,12 +402,7 @@ function Song(title, song, tempo, tempoBeat) {
 	const pausedToggle = () => {
 		paused = !paused;
 		document.getElementById("paused").innerHTML = `${paused ? redOctagon : greenCircle }`;
-		if (paused) {
-			audioCtx.suspend();
-			activeNotes.forEach(note => note.animation.pause());
-		} else {
-			audioCtx.resume().then(() => !paused && activeNotes.forEach(note => note.sync()));
-		}
+		paused ? audioCtx.suspend() : audioCtx.resume();
 	}
 
 	const muteToggle = () => {

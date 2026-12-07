@@ -134,20 +134,6 @@ a:visited {
 .part_title_dim {
 	opacity: 0.5;
 }
-.note {
-	display:block;
-	position:absolute;
-	top:0;
-	will-change:transform,opacity;
-	min-height:100px;
-	line-height:100px;
-	text-align:center;
-    color:white;
-    text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
-    font-size:64px;
-    letter-spacing:5px;
-    border-radius:50px;
-}
 .guide {
 	display:block;
 	position:absolute;
@@ -222,11 +208,6 @@ and (max-device-width : 1024px)  {
 		min-height:20px;
 		line-height:20px;
 		font-size:18px;
-	}
-	.note {
-		min-height:60px;
-		line-height:60px;
-		font-size:48px;
 	}
 	.goal {
 		top:calc(55% - 12px);
