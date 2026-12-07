@@ -37,6 +37,69 @@ const FALL_MS = 3500;
 const HIT_MS = 1575;
 const TICK_MS = 25;
 
+// ---------------------------------------------------------------------------
+// "Hit" effects: extra visual cues when a note reaches the goal bar.
+//
+// There are four effects, each switchable separately for the notes and for the
+// goal bar (the goal bar uses its own blue, since notes of different colors can
+// hit it at the same time):
+//
+//   ring    A shockwave ring expands outward and fades
+//   glow    The glow flares, then decays
+//   pop     Swells slightly, then settles
+//   border  The border briefly brightens
+//
+// On a song page, the "Note effects" and "Goal effects" buttons toggle them and the
+// choice is saved in localStorage ("noteEffects" and "goalEffects"). Without a
+// saved choice the defaults below apply. To try a combination without touching
+// the saved choice, add e.g. ?note=ring,glow&goal=border to the URL (use
+// ?note=none for no effects); it applies until you press a button.
+// ---------------------------------------------------------------------------
+const HIT_FX_MS = 500;           // how long an effect lasts
+const HIT_FX_LEAD_MS = 80;       // ramp-up before the hit, so the peak lands on it
+const HIT_FX_DEFAULTS = {
+	note: ["glow", "pop", "border"],
+	goal: ["glow", "pop", "border"],
+};
+// Button labels for each effect, in the order shown on the page.
+const HIT_FX_INFO = [
+	{ key: "ring",   label: "Ring",   title: "Shockwave ring expands and fades" },
+	{ key: "glow",   label: "Glow",   title: "Glow flares, then decays" },
+	{ key: "pop",    label: "Pop",    title: "Swells slightly, then settles" },
+	{ key: "border", label: "Border", title: "Border briefly brightens" },
+];
+
+// Live effect flags: HIT_FX.note.ring, HIT_FX.goal.glow, and so on. Effects are
+// read when a note appears, so a change applies to notes that appear after it.
+const HIT_FX = (() => {
+	const fromList = list => Object.fromEntries(
+		HIT_FX_INFO.map(info => [info.key, list.split(",").includes(info.key)]));
+	const load = target => {
+		const param = new URLSearchParams(location.search).get(target);
+		const stored = localStorage.getItem(target + "Effects");   // "" means "all off"
+		const legacy = localStorage.getItem("hitEffects");         // earlier single-set format
+		if (param !== null) {
+			return fromList(param);
+		}
+		if (stored !== null) {
+			return fromList(stored);
+		}
+		if (target === "note" && legacy !== null) {
+			return fromList(legacy.replace("scale", "pop").replace("ringFlash", "border"));
+		}
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			return fromList("");
+		}
+		return fromList(HIT_FX_DEFAULTS[target].join(","));
+	};
+	return { note: load("note"), goal: load("goal") };
+})();
+const saveHitEffects = target => localStorage.setItem(target + "Effects",
+	HIT_FX_INFO.filter(info => HIT_FX[target][info.key]).map(info => info.key).join(","));
+
+// Goal-bar effects fire once per hit time, even when several notes land together.
+const goalHits = new Set();
+
 const activeNotes = new Set();   // notes currently on screen
 const oscillators = new Set();   // tones scheduled or sounding
 
@@ -57,11 +120,14 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 	this.start = start;
 	this.element = null;
 	this.animation = null;
+	this.animations = [];
 
 	this.spawn = () => {
 		// Lay the columns out inside the goal bar's border, not the whole viewport.
 		const goal = document.getElementById("goal");
-		const laneX = goal.getBoundingClientRect().left + goal.clientLeft;
+		// (The goal bar can be mid-"pop", so undo its scale, which is about its center.)
+		const rect = goal.getBoundingClientRect();
+		const laneX = rect.left + (rect.width - goal.offsetWidth) / 2 + goal.clientLeft;
 		const laneW = goal.clientWidth;
 		const px = pct => pct / 100 * laneW;
 
@@ -69,30 +135,132 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 		note.setAttribute("class", "note");
 		note.setAttribute("style",
 			`min-width:${px(width)}px;max-width:${px(width)}px;z-index:${id};left:${laneX + px(left)}px;` +
-			`background-color:rgb(${color});`);
+			`--c:${color};background-color:rgb(${color});`);
 		note.innerHTML = name ? name : tone.toUpperCase();
 		document.getElementById("canvas").appendChild(note);
 		this.element = note;
 
 		const h = document.documentElement.clientHeight;
-		const at = y => `translateY(${y}px)`;
-		this.animation = note.animate([
-			{ offset: 0.00, opacity: 0.5, transform: at(-100) },
-			{ offset: 0.40, opacity: 0.5, transform: at(h * 0.40) },
-			{ offset: 0.45, opacity: 1.0, transform: at(h * 0.55) },
-			{ offset: 0.70, opacity: 1.0, transform: at(h * 0.55) },
-			{ offset: 1.00, opacity: 0.0, transform: at(h * 0.55) },
-		], { duration: FALL_MS, easing: "linear", fill: "forwards" });
+		// The fall uses the individual `translate` property, not `transform`: the scale pop
+		// (individual `scale`) is applied before `transform`, so it would scale the fall's
+		// translation too and push the note below the goal bar.
+		const at = y => `0 ${y}px`;
+
+		const fall = [
+			{ offset: 0.00, opacity: 0.5, translate: at(-100) },
+			{ offset: 0.40, opacity: 0.5, translate: at(h * 0.40) },
+			{ offset: 0.45, opacity: 1.0, translate: at(h * 0.55) },
+			{ offset: 0.70, opacity: 1.0, translate: at(h * 0.55) },
+			{ offset: 1.00, opacity: 0.0, translate: at(h * 0.55) },
+		];
+		this.animation = note.animate(fall, { duration: FALL_MS, easing: "linear", fill: "forwards" });
 		this.animation.onfinish = this.erase;
+		this.animations = [this.animation, ...addHitEffects(note, goal)];
 		this.sync();
 		activeNotes.add(this);
 		this.scheduleTone();
 	};
 
-	// Align the animation with the audio clock, then play (unless paused).
+	// Align the animations with the audio clock, then play (unless paused).
 	this.sync = () => {
-		this.animation.currentTime = songTimeMs() - this.start;
-		paused ? this.animation.pause() : this.animation.play();
+		this.animations.forEach(animation => {
+			animation.currentTime = songTimeMs() - this.start;
+			paused ? animation.pause() : animation.play();
+		});
+	};
+
+	this.pause = () => this.animations.forEach(animation => animation.pause());
+
+	// Build the hit-effect animations (see HIT_FX). Each one is timed from the
+	// moment the note reaches the goal bar, and shares the note's clock.
+	const addHitEffects = (note, goal) => {
+		// Stops are [ms relative to the hit, css]. The animation covers first stop -> last stop.
+		const fx = (target, stops, options = {}) => {
+			const t0 = stops[0][0];
+			const span = stops[stops.length - 1][0] - t0;
+			return target.animate(
+				stops.map(([t, css]) => ({ offset: (t - t0) / span, ...css })),
+				{ delay: HIT_MS + t0, duration: span, easing: "linear", fill: "forwards", ...options });
+		};
+		const animations = [];
+		const T = HIT_FX_MS, L = -HIT_FX_LEAD_MS;
+
+		// Shockwave ring: a child element (of the note or of the goal bar) whose edge expands and fades.
+		const addRing = (parent, className, grow) => {
+			const ring = parent.querySelector("." + className) || document.createElement("div");
+			ring.setAttribute("class", className);
+			parent.appendChild(ring);
+			animations.push(fx(ring, [
+				[0, { opacity: 0.9, inset: "0px" }],
+				[T, { opacity: 0, inset: grow, easing: "ease-out" }],
+			]));
+		};
+
+		// --- Note effects ---
+		const n = HIT_FX.note;
+		if (n.ring) {
+			addRing(note, "note_ring", "-20px");
+		}
+
+		// Glow + border share the note's box-shadow = [inner ring, glow, drop shadow].
+		// Rest values live in CSS (--ring, --glow-blur, --glow-alpha).
+		if (n.glow || n.border) {
+			const shadow = (ring, blur, alpha) => `inset 0 0 0 3px ${ring}, ` +
+				`0 0 ${blur} rgba(var(--c), ${alpha}), 0 8px 22px rgba(0, 0, 0, 0.45)`;
+			const REST = ["var(--ring)", "var(--glow-blur)", "var(--glow-alpha)"];
+			const peak = shadow(n.border ? "color-mix(in srgb, rgb(var(--c)) 50%, white)" : REST[0],
+				n.glow ? "44px" : REST[1], n.glow ? "0.9" : REST[2]);
+			animations.push(fx(note, [
+				[L, { boxShadow: shadow(...REST) }],
+				[0, { boxShadow: peak, easing: "ease-out" }],
+				[T, { boxShadow: shadow(...REST) }],
+			]));
+		}
+
+		// Pop: the individual `scale` property, so it composes with the fall's translate.
+		if (n.pop) {
+			animations.push(fx(note, [
+				[L, { scale: "1 1" }],
+				[0, { scale: "1.03 1.08", easing: "ease-out" }],
+				[T * 0.6, { scale: "1 1" }],
+			]));
+		}
+
+		// --- Goal effects: always the goal bar's own blue, once per hit time ---
+		const g = HIT_FX.goal;
+		const hitKey = Math.round(this.start);
+		if ((g.ring || g.glow || g.pop || g.border) && !goalHits.has(hitKey)) {
+			goalHits.add(hitKey);
+			if (g.ring) {
+				addRing(goal, "goal_ring", "-23px");
+			}
+			if (g.glow) {
+				animations.push(fx(goal, [
+					[L, { boxShadow: "var(--goal-shadow)" }],
+					[0, {
+						boxShadow: "0 0 56px rgba(var(--accent), 0.6), inset 0 0 50px rgba(var(--accent), 0.22)",
+						easing: "ease-out",
+					}],
+					[T, { boxShadow: "var(--goal-shadow)" }],
+				]));
+			}
+			if (g.pop) {
+				animations.push(fx(goal, [
+					[L, { scale: "1 1" }],
+					[0, { scale: "1.01 1.07", easing: "ease-out" }],
+					[T * 0.6, { scale: "1 1" }],
+				]));
+			}
+			if (g.border) {
+				animations.push(fx(goal, [
+					[L, { borderColor: "var(--goal-border)" }],
+					[0, { borderColor: "color-mix(in srgb, rgb(var(--accent)) 45%, white)", easing: "ease-out" }],
+					[T, { borderColor: "var(--goal-border)" }],
+				]));
+			}
+		}
+
+		return animations;
 	};
 
 	// Schedule the tone on the audio clock so it lands exactly on the goal line.
@@ -121,7 +289,7 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 
 	this.erase = () => {
 		activeNotes.delete(this);
-		this.animation && this.animation.cancel();
+		this.animations.forEach(animation => animation.cancel());
 		this.element && this.element.remove();
 	};
 }
@@ -131,9 +299,10 @@ function Song(title, song, tempo, tempoBeat) {
 	document.getElementById("title").innerHTML = `${bell}&nbsp;&nbsp;&nbsp;&nbsp;${title}&nbsp;&nbsp;&nbsp;&nbsp;${bell}`;
 
 	const backAnchor = document.createElement("a");
-	backAnchor.setAttribute("style", "position:absolute");
+	backAnchor.setAttribute("class", "back");
 	backAnchor.setAttribute("href", "../All.html");
-	backAnchor.innerHTML = "&lt;&lt;";
+	backAnchor.setAttribute("aria-label", "Back to all songs");
+	backAnchor.innerHTML = `<span class="back_arrow">&#8249;</span> Songs`;
 	document.body.appendChild(backAnchor);
 
 	// Read the lines and figure out note recurrence
@@ -284,6 +453,38 @@ function Song(title, song, tempo, tempoBeat) {
 	resetButton.innerHTML = "reset";
 	document.getElementById("canvas").appendChild(resetButton);
 	
+	// Set up the effect toggles: one group for the notes, one for the goal bar (highlighted = on)
+	const fxRow = document.createElement("div");
+	fxRow.setAttribute("class", "fx");
+	[["note", "Note effects"], ["goal", "Goal effects"]].forEach(([target, heading]) => {
+		const group = document.createElement("div");
+		group.setAttribute("class", "fx_group");
+		const label = document.createElement("span");
+		label.setAttribute("class", "fx_label");
+		label.textContent = heading;
+		group.appendChild(label);
+		HIT_FX_INFO.forEach(info => {
+			const button = document.createElement("button");
+			button.setAttribute("type", "button");
+			button.setAttribute("class", "fx_button");
+			button.setAttribute("title", `${heading}: ${info.title}`);
+			button.textContent = info.label;
+			const show = () => {
+				button.classList.toggle("on", HIT_FX[target][info.key]);
+				button.setAttribute("aria-pressed", HIT_FX[target][info.key]);
+			};
+			button.onclick = () => {
+				HIT_FX[target][info.key] = !HIT_FX[target][info.key];
+				saveHitEffects(target);
+				show();
+			};
+			show();
+			group.appendChild(button);
+		});
+		fxRow.appendChild(group);
+	});
+	document.body.appendChild(fxRow);
+
 	// Build the note queue from the song data
 	const buildQueue = () => {
 		const lines = song.length;
@@ -354,7 +555,7 @@ function Song(title, song, tempo, tempoBeat) {
 		document.getElementById("paused").innerHTML = `${paused ? redOctagon : greenCircle }`;
 		if (paused) {
 			audioCtx.suspend();
-			activeNotes.forEach(note => note.animation.pause());
+			activeNotes.forEach(note => note.pause());
 		} else {
 			audioCtx.resume().then(() => !paused && activeNotes.forEach(note => note.sync()));
 		}
@@ -378,11 +579,13 @@ function Song(title, song, tempo, tempoBeat) {
 		clearInterval(scheduler);
 		scheduler = null;
 		queue = [];
+		goalHits.clear();
 		oscillators.forEach(oscillator => { try { oscillator.stop(); } catch (e) {} });
 		activeNotes.forEach(note => note.erase());
 		paused = true; pausedToggle();
 	}
 
+	document.getElementById("title").setAttribute("title", "Click to start");
 	document.getElementById("title").onclick=play;
 	document.getElementById("tempoMinus").onclick=tempoMinus;
 	document.getElementById("tempoPlus").onclick=tempoPlus;

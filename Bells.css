@@ -1,5 +1,21 @@
+/* Shared look: matches the All.html index page */
+:root {
+	color-scheme: dark;
+	--ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	--glass: rgba(255, 255, 255, 0.035);
+	--glass-border: rgba(255, 255, 255, 0.34);
+	--accent: 79, 176, 255;
+}
+html {
+	min-height: 100%;
+	background:
+		radial-gradient(900px 500px at 15% -10%, rgba(25, 135, 220, 0.18), transparent 60%),
+		radial-gradient(800px 480px at 90% -5%, rgba(245, 75, 110, 0.14), transparent 60%),
+		#07070c;
+	background-attachment: fixed;
+}
 body {
-	background: black;
+	font-family: var(--ui-font);
 }
 a {
 	color: lightskyblue;
@@ -7,6 +23,52 @@ a {
 a:visited {
 	color: blueviolet;
 }
+.back,
+.back:visited {
+	position: absolute;
+	top: 10px;
+	left: 12px;
+	z-index: 100000;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 16px 6px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.38);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.035);
+	color: #dcebff;
+	font: 500 15px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.back_arrow {
+	font-size: 22px;
+	line-height: 1;
+	margin-top: -2px;
+	transition: transform 0.15s ease;
+}
+.back:hover {
+	background: rgba(79, 176, 255, 0.12);
+	border-color: rgba(79, 176, 255, 0.95);
+	color: #fff;
+}
+.back:hover .back_arrow {
+	transform: translateX(-3px);
+}
+.back:focus-visible {
+	outline: 2px solid #4fb0ff;
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.back, .back_arrow {
+		transition: none;
+	}
+	.back:hover .back_arrow {
+		transform: none;
+	}
+}
+
+/* Title bar (click to start) */
 .title {
 	position:absolute;
 	top:70%;
@@ -14,146 +76,156 @@ a:visited {
 	min-width:96%;
 	min-height:100px;
 	line-height:100px;
-	font-size:64px;
-	background-color:#444444;
-	color:white;
+	font-size:56px;
+	font-weight:600;
+	letter-spacing:0.01em;
+	background:var(--glass);
+	border:1px solid var(--glass-border);
+	box-sizing:border-box;
+	color:#f4f8ff;
 	text-align:center;
 	border-radius:50px;
 	cursor:pointer;
+	box-shadow:0 10px 30px rgba(0, 0, 0, 0.35);
+	transition:background 0.15s ease, border-color 0.15s ease;
 }
-.mute {
+.title:hover {
+	background:rgba(var(--accent), 0.08);
+	border-color:rgba(var(--accent), 0.9);
+}
+
+/* Control buttons (all sit over the title bar) */
+.mute, .recurrence, .reset, .tempo, .paused {
 	position:absolute;
 	margin-top:25px;
 	top:70%;
-	right:15%;
-	min-width: 3%;
 	min-height:50px;
-	line-height:50px;
-	font-size:32px;
-	background-color:white;
-	color:black;
+	line-height:48px;
+	font-size:28px;
+	box-sizing:border-box;
+	background:rgba(255, 255, 255, 0.04);
+	border:1px solid var(--glass-border);
+	color:#eaf2ff;
 	text-align:center;
+	cursor:pointer;
+	-webkit-user-select:none;
+	user-select:none;
+	transition:background 0.15s ease, border-color 0.15s ease;
+}
+.mute, .recurrence, .reset, .paused {
 	border-radius:25px;
-	cursor:pointer;
 }
-.recurrence {
-	position:absolute;
-	margin-top:25px;
-	top:70%;
-	right:10%;
-	min-width: 3%;
-	min-height:50px;
-	line-height:50px;
-	font-size:32px;
-	background-color:white;
-	color:black;
-	text-align:center;
-	border-radius:25px;
-	cursor:pointer;
+.mute:hover, .recurrence:hover, .reset:hover, .paused:hover, .tempo:not(.tempo_val):hover {
+	background:rgba(var(--accent), 0.14);
+	border-color:rgba(var(--accent), 0.95);
 }
-.reset {
-	position:absolute;
-	margin-top:25px;
-	top:70%;
-	right:4%;
-	min-width: 5%;
-	min-height:50px;
-	line-height:50px;
-	font-size:32px;
-	background-color:white;
-	color:black;
-	text-align:center;
-	border-radius:25px;
-	cursor:pointer;
-}
-.tempo {
-	position:absolute;
-	margin-top:25px;
-	top:70%;
-	min-width: 5%;
-	min-height:50px;
-	line-height:50px;
-	font-size:32px;
-	background-color:white;
-	color:black;
-	text-align:center;
-	cursor:pointer;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    -khtml-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-}
-.paused {
-	position:absolute;
-	margin-top:25px;
-	top:70%;
-	left:16%;
-	min-width: 5%;
-	min-height:50px;
-	line-height:50px;
-	font-size:32px;
-	background-color:white;
-	color:black;
-	text-align:center;
-	border-radius:25px;
-	cursor:pointer;
-}
+.mute { right:15%; min-width:3%; }
+.recurrence { right:10%; min-width:3%; }
+.reset { right:4%; min-width:5%; font-size:24px; }
+.paused { left:calc(4% + 212px); width:80px; }
+
+/* Tempo: [-][value][+] as one segmented control. Fixed widths so the three
+   positioned segments sit side by side instead of overlapping. */
+.tempo { min-width:0; }
 .tempo_minus {
 	left:4%;
+	width:56px;
+	border-right:none;
 	border-top-left-radius:25px;
 	border-bottom-left-radius:25px;
 }
 .tempo_val {
-	left:7%;
+	left:calc(4% + 56px);
+	width:84px;
+	cursor:default;
+	background:rgba(255, 255, 255, 0.02);
+	font-variant-numeric:tabular-nums;
 }
 .tempo_plus {
-	left:10%;
+	left:calc(4% + 140px);
+	width:56px;
+	border-left:none;
 	border-top-right-radius:25px;
 	border-bottom-right-radius:25px;
 }
 
+/* Part names across the top (click to mute a part) */
 .part {
 	position:absolute;
 	top:2%;
-	opacity:0.5;
 }
 .part_title {
 	display:table;
 	margin:0 auto;
 	min-height:30px;
-	line-height:30px;
-	font-size:24px;
-	background-color:black;
-	color:white;
+	line-height:28px;
+	font-size:16px;
+	font-weight:600;
+	letter-spacing:0.12em;
+	text-transform:uppercase;
+	background:var(--glass);
+	border:1px solid var(--glass-border);
+	color:#c9d3e6;
 	text-align:center;
 	border-radius:17px;
-    padding:2px 10px 2px 10px;
+	padding:0 16px;
+	transition:background 0.15s ease, opacity 0.15s ease;
+}
+.part_title:hover {
+	background:rgba(var(--accent), 0.1);
+	border-color:rgba(var(--accent), 0.9);
 }
 .part_title_dim {
-	opacity: 0.5;
+	opacity:0.35;
 }
+
+/* Falling notes (colors are set per bell in Bells.js) */
 .note {
 	display:block;
 	position:absolute;
 	top:0;
-	will-change:transform,opacity;
+	will-change:translate,scale,opacity;
 	min-height:100px;
 	line-height:100px;
 	text-align:center;
-    color:white;
-    text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
-    font-size:64px;
-    letter-spacing:5px;
-    border-radius:50px;
+	color:white;
+	text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
+	font-family:var(--ui-font);
+	font-weight:700;
+	font-size:60px;
+	letter-spacing:4px;
+	border-radius:50px;
+	/* Resting look (the hit effects in Bells.js animate away from and back to these):
+	   a darker shade of the bell color as an inner border (fill color is unchanged), a soft
+	   glow in the note's own color (--c is set per note in Bells.js), and a drop shadow */
+	--ring:color-mix(in srgb, rgb(var(--c)) 60%, black);
+	--glow-blur:18px;
+	--glow-alpha:0.4;
+	box-shadow:inset 0 0 0 3px var(--ring),
+		0 0 var(--glow-blur) rgba(var(--c), var(--glow-alpha)),
+		0 8px 22px rgba(0, 0, 0, 0.45);
 }
-.guide {
-	display:block;
+/* Shockwave ring that expands from the note when it hits the goal */
+.note_ring {
 	position:absolute;
-	top:85%;
-	left:4%;
+	inset:0;
+	border:3px solid rgba(var(--c), 0.95);
+	border-radius:inherit;
+	opacity:0;
+	pointer-events:none;
 }
+
+/* Same shockwave ring, expanding from the goal bar */
+.goal_ring {
+	position:absolute;
+	inset:0;
+	border:3px solid rgba(var(--accent), 0.95);
+	border-radius:inherit;
+	opacity:0;
+	pointer-events:none;
+}
+
+/* Goal bar: where a note should be played */
 .goal {
 	display:block;
 	position:absolute;
@@ -161,25 +233,102 @@ a:visited {
 	left:2%;
 	height:120px;
 	width:96%;
-	border-color:darkblue;
-	border-style:dotted;
-	border-width:3px;
+	--goal-border:rgba(var(--accent), 0.85);
+	--goal-shadow:0 0 28px rgba(var(--accent), 0.18), inset 0 0 36px rgba(var(--accent), 0.08);
+	border:3px solid var(--goal-border);
 	border-radius:55px;
+	background:rgba(var(--accent), 0.025);
+	box-shadow:var(--goal-shadow);
+}
+
+/* Bell guide: which bell is which (colors match the physical bells) */
+.guide {
+	display:block;
+	position:absolute;
+	top:max(85%, calc(70% + 200px));
+	left:4%;
 }
 .bell {
 	display:block;
 	min-height:30px;
 	line-height:30px;
 	text-align:center;
-    color:white;
-    text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
-    font-size:24px;
-    letter-spacing:2px;
-    border-radius:17px;
-    float:left;
-    margin:5px;
-    padding:2px 10px 2px 10px;
+	color:white;
+	text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
+	font-family:var(--ui-font);
+	font-weight:700;
+	font-size:20px;
+	letter-spacing:2px;
+	border-radius:17px;
+	float:left;
+	margin:5px;
+	padding:2px 12px;
+	box-shadow:0 4px 12px rgba(0, 0, 0, 0.4);
+	transition:transform 0.15s ease;
 }
+.bell:hover {
+	transform:translateY(-2px);
+}
+
+/* Goal-effect toggles: small pills like the "Songs" button; highlighted when on */
+.fx {
+	position:absolute;
+	top:calc(70% + 100px + 14px);
+	left:4%;
+	right:4%;
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	column-gap:32px;
+	row-gap:8px;
+}
+.fx_group {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:8px;
+}
+.fx_label {
+	margin-right:4px;
+	color:#8b95ab;
+	font:600 12px/1 var(--ui-font);
+	letter-spacing:0.12em;
+	text-transform:uppercase;
+}
+.fx_button {
+	padding:6px 16px;
+	border:1px solid rgba(255, 255, 255, 0.38);
+	border-radius:999px;
+	background:rgba(255, 255, 255, 0.035);
+	color:#dcebff;
+	font:500 15px/1.2 var(--ui-font);
+	cursor:pointer;
+	transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.fx_button:hover {
+	border-color:rgba(var(--accent), 0.95);
+	color:#fff;
+}
+.fx_button.on {
+	background:rgba(var(--accent), 0.22);
+	border-color:rgba(var(--accent), 0.95);
+	color:#fff;
+	box-shadow:0 0 12px rgba(var(--accent), 0.35);
+}
+.fx_button:focus-visible {
+	outline:2px solid rgb(var(--accent));
+	outline-offset:2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.title, .mute, .recurrence, .reset, .tempo, .paused, .part_title, .bell, .fx_button {
+		transition:none;
+	}
+	.bell:hover {
+		transform:none;
+	}
+}
+
 @media only screen 
 and (min-device-width : 768px) 
 and (max-device-width : 1024px)  { 
@@ -190,43 +339,36 @@ and (max-device-width : 1024px)  {
 		line-height:50px;
 		border-radius:25px;
 	}
-	.tempo {
+	.tempo_minus, .tempo_plus { width:32px; }
+	.tempo_val { width:48px; left:calc(4% + 32px); }
+	.tempo_plus { left:calc(4% + 80px); }
+	.paused { left:calc(4% + 120px); width:44px; }
+	.tempo, .mute, .recurrence, .reset, .paused {
 		margin-top:12.5px;
 		top:75%;
 		min-height:25px;
-		line-height:25px;
-		font-size:16px;
-	}
-	.mute {
-		margin-top:12.5px;
-		top:75%;
-		min-height:25px;
-		line-height:25px;
-		font-size:16px;
-	}
-	.recurrence {
-		margin-top: 12.5px;
-		top: 75%;
-		min-height: 25px;
-		line-height: 25px;
-		font-size: 16px;
-	}
-	.reset {
-		margin-top:12.5px;
-		top:75%;
-		min-height:25px;
-		line-height:25px;
+		line-height:23px;
 		font-size:16px;
 	}
 	.bell {
 		min-height:20px;
 		line-height:20px;
-		font-size:18px;
+		font-size:16px;
+	}
+	.fx {
+		top:calc(75% + 50px + 10px);
+	}
+	.fx_button {
+		padding:3px 12px;
+		font-size:13px;
+	}
+	.guide {
+		top:max(85%, calc(75% + 110px));
 	}
 	.note {
 		min-height:60px;
 		line-height:60px;
-		font-size:48px;
+		font-size:44px;
 	}
 	.goal {
 		top:calc(55% - 12px);
