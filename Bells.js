@@ -21,32 +21,6 @@ const Bells = {
 	"e high":	{ "color": "255,240,080", "freq": "659.25" },
 };
 
-const PausableTimer = function(callback, delay, runCallbackOnClear) {
-	let timerId, start, remaining = delay;
-
-	this.pause = () => {
-		window.clearTimeout(timerId);
-		timerId = null;
-		remaining -= Date.now() - start;
-	};
-
-	this.resume = () => {
-		if (timerId || remaining <= 0) {
-			return;
-		}
-
-		start = Date.now();
-		timerId = window.setTimeout(callback, remaining);
-	};
-
-	this.clear = () => {
-		runCallbackOnClear && callback();
-		window.clearTimeout(timerId);
-	}
-
-	this.resume();
-};
-
 const greenCircle = "&#128994;"; // 🟢
 const redOctagon = "&#128721;";  // 🛑
 const gemStone = "&#128142;"; 	 // 💎
@@ -56,101 +30,94 @@ const speaker = "&#128264;";	 // 🔈
 const unSpeaker = "&#128263;";	 // 🔇
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-const timeouts = [];
-const notes = [];
 
+// Timing (ms). A note falls for FALL_MS and reaches the goal line at HIT_MS.
+// These must match the offsets (0.45) in Note.spawn's keyframes.
+const FALL_MS = 3500;
+const HIT_MS = 1575;
+const TICK_MS = 25;
+
+const activeNotes = new Set();   // notes currently on screen
+const oscillators = new Set();   // tones scheduled or sounding
+
+let queue = [];                  // notes not yet on screen, sorted by start
+let scheduler = null;
+let songStart = 0;               // audioCtx.currentTime at song time 0
+let runId = 0;
 let paused = false;
 let playSounds = localStorage.getItem("playSounds") === "true";
 let showRecurrence = localStorage.getItem("showRecurrence") === "true";
 
-function Note(id, tone, color, name, freq, duration, width, left) {
-    this.id = "" + id;
-    this.color = color;
-    this.name = name;
-    this.baseStyle = `min-width:${width}%;max-width:${width}%;z-index:${id};`;
-    this.baseStyle += `left:${left}%;background-color:rgb(${this.color});`;
+// The audio clock is the single source of truth. It freezes while the
+// context is suspended, so pausing audio pauses everything derived from it.
+const songTimeMs = () => (audioCtx.currentTime - songStart) * 1000;
 
-	this.makeAndAnimate = () => {
-		this.make();
-		this.animate();
+// start: ms into the song at which the note appears at the top.
+function Note(id, tone, color, name, freq, duration, width, left, start) {
+	this.start = start;
+	this.element = null;
+	this.animation = null;
+
+	this.spawn = () => {
+		const note = document.createElement("div");
+		note.setAttribute("class", "note");
+		note.setAttribute("style",
+			`min-width:${width}%;max-width:${width}%;z-index:${id};left:${left}%;` +
+			`background-color:rgb(${color});`);
+		note.innerHTML = name ? name : tone.toUpperCase();
+		document.getElementById("canvas").appendChild(note);
+		this.element = note;
+
+		const h = document.documentElement.clientHeight;
+		const at = y => `translateY(${y}px)`;
+		this.animation = note.animate([
+			{ offset: 0.00, opacity: 0.5, transform: at(-100) },
+			{ offset: 0.40, opacity: 0.5, transform: at(h * 0.40) },
+			{ offset: 0.45, opacity: 1.0, transform: at(h * 0.55) },
+			{ offset: 0.70, opacity: 1.0, transform: at(h * 0.55) },
+			{ offset: 1.00, opacity: 0.0, transform: at(h * 0.55) },
+		], { duration: FALL_MS, easing: "linear", fill: "forwards" });
+		this.animation.onfinish = this.erase;
+		this.sync();
+		activeNotes.add(this);
+		this.scheduleTone();
 	};
-	
-	this.make = () => {
-		//const noteWrapper = document.createElement("div");
-		//noteWrapper.setAttribute("id", "w" + this.id);
-		//noteWrapper.setAttribute("style", "position:absolute;width:100%;height:100%;")
-		
-        const note = document.createElement("div");
-        note.setAttribute("style", this.baseStyle);
-        note.innerHTML = this.name ? this.name : tone.toUpperCase();
-        note.setAttribute("id", this.id);
-        note.setAttribute("class", "note");
 
-        //noteWrapper.appendChild(note);
-        document.getElementById("canvas").appendChild(note);
-    };
+	// Align the animation with the audio clock, then play (unless paused).
+	this.sync = () => {
+		this.animation.currentTime = songTimeMs() - this.start;
+		paused ? this.animation.pause() : this.animation.play();
+	};
 
-    this.animate = () => {
-    	//const noteWrapper = document.getElementById("w" + this.id);
-    	//noteWrapper.setAttribute("class", "animate");
-    
-        const note = document.getElementById(this.id);
-		note.setAttribute("class", "note animate");
-		this.pausedToggle(paused);
-        timeouts.push(new PausableTimer(this.addFlair.bind(this), 1575));
-		timeouts.push(new PausableTimer(this.playNote.bind(this), 1575));
-		timeouts.push(new PausableTimer(this.erase.bind(this), 3200));
-    };
-
-	this.pausedToggle = () => {
-		const note = document.getElementById(this.id);
-		if (note && paused) {
-			note.classList.add("pause");
-			note.classList.remove("run");
-		} else if (note) {
-			note.classList.add("run");
-			note.classList.remove("pause");
+	// Schedule the tone on the audio clock so it lands exactly on the goal line.
+	this.scheduleTone = () => {
+		if (!playSounds) {
+			return;
 		}
-	}
-    
-    this.addFlair = () => {
-        //const note = document.getElementById(this.id);
-        //note.innerHTML = gemStone + " " + note.innerHTML + " " + gemStone;
-        timeouts.push(new PausableTimer(this.removeFlair.bind(this), 300));
-    };
-    
-    this.removeFlair = () => {
-        //const note = document.getElementById(this.id);
-        //note.innerHTML = note.innerHTML.substring(3,note.innerHTML.length - 2);
-    };
-    
-    this.playNote = () => {
+		const begin = Math.max(songStart + (this.start + HIT_MS) / 1000, audioCtx.currentTime);
+		const end = begin + duration / 1000;
+
 		const oscillator = audioCtx.createOscillator();
 		const gain = audioCtx.createGain();
-
+		oscillator.frequency.value = freq;
+		gain.gain.setValueAtTime(0.5, end);
+		gain.gain.linearRampToValueAtTime(0, end + 0.03);
 		oscillator.connect(gain);
 		gain.connect(audioCtx.destination);
-		
-		gain.gain.value = 0.5;
-		
-		oscillator.frequency.value = freq;
-		if (playSounds) {
-			oscillator.start();
-			timeouts.push(new PausableTimer(this.stopNote.bind(this, gain, oscillator), duration, true));
-		}
-    };
-    
-    this.stopNote = (gain, oscillator) => {
-    	gain && (gain.gain.value = 0);
-    	oscillator && timeouts.push(new PausableTimer(() => oscillator.stop(), 100, true));
-    };
-    
-    this.erase = () => {
-        const note = document.getElementById(this.id);
-    	note && note.parentNode.removeChild(note);
-    	//const noteWrapper = document.getElementById("w" + this.id);
-    	//noteWrapper.parentNode.removeChild(noteWrapper);
-    };
+		oscillator.onended = () => {
+			oscillators.delete(oscillator);
+			gain.disconnect();
+		};
+		oscillators.add(oscillator);
+		oscillator.start(begin);
+		oscillator.stop(end + 0.05);
+	};
+
+	this.erase = () => {
+		activeNotes.delete(this);
+		this.animation && this.animation.cancel();
+		this.element && this.element.remove();
+	};
 }
 
 
@@ -311,9 +278,10 @@ function Song(title, song, tempo, tempoBeat) {
 	resetButton.innerHTML = "reset";
 	document.getElementById("canvas").appendChild(resetButton);
 	
-	// Read the lines of the song, and start playing
-	const play = () => {
+	// Build the note queue from the song data
+	const buildQueue = () => {
 		const lines = song.length;
+		const notes = [];
 		song.forEach((line, lineIndex) => {
 			let noteOffset = 250;
 			const width = 90 / lines;
@@ -322,16 +290,46 @@ function Song(title, song, tempo, tempoBeat) {
 				if (song[part] !== false) {
 					if (line.hasOwnProperty(part)) {
 						line[part].forEach((note, noteIndex) => {
+							const ms = ((note.d * tempoBeat) * (60 / tempo)) * 1000;
 							if (note.n !== "r") {
-								const songNote = new Note((lineIndex * 1000) + noteIndex, note.n, Bells[note.n].color, Bells[note.n].name, Bells[note.n].freq, (((note.d * tempoBeat) * (60 / tempo)) * 1000), width, left);
-								notes.push(songNote);
-								timeouts.push(new PausableTimer(songNote.makeAndAnimate.bind(songNote), noteOffset));
+								notes.push(new Note((lineIndex * 1000) + noteIndex, note.n, Bells[note.n].color,
+									Bells[note.n].name, Bells[note.n].freq, ms, width, left, noteOffset));
 							}
-							noteOffset = noteOffset + (((note.d * tempoBeat) * (60 / tempo)) * 1000);
+							noteOffset += ms;
 						});
 					}
 				}
 			}
+		});
+		return notes.sort((a, b) => a.start - b.start);
+	};
+
+	// Put notes on screen as the audio clock reaches their start time
+	const tick = () => {
+		const now = songTimeMs();
+		while (queue.length && queue[0].start <= now) {
+			const note = queue.shift();
+			if (now - note.start < FALL_MS) {
+				note.spawn();
+			}
+		}
+		if (!queue.length) {
+			clearInterval(scheduler);
+			scheduler = null;
+		}
+	};
+
+	const play = () => {
+		reset();
+		const id = ++runId;
+		audioCtx.resume().then(() => {
+			if (id !== runId) {
+				return;
+			}
+			songStart = audioCtx.currentTime;
+			queue = buildQueue();
+			scheduler = setInterval(tick, TICK_MS);
+			tick();
 		});
 	};
 
@@ -348,8 +346,12 @@ function Song(title, song, tempo, tempoBeat) {
 	const pausedToggle = () => {
 		paused = !paused;
 		document.getElementById("paused").innerHTML = `${paused ? redOctagon : greenCircle }`;
-		notes.forEach(note => note.pausedToggle());
-		timeouts.forEach(timeout => paused ? timeout.pause() : timeout.resume());
+		if (paused) {
+			audioCtx.suspend();
+			activeNotes.forEach(note => note.animation.pause());
+		} else {
+			audioCtx.resume().then(() => !paused && activeNotes.forEach(note => note.sync()));
+		}
 	}
 
 	const muteToggle = () => {
@@ -365,15 +367,16 @@ function Song(title, song, tempo, tempoBeat) {
 		setupBellGuide();
 	};
 
-	const reset = () => {
-		timeouts.forEach(timeout => timeout.clear());
-		timeouts.length = 0;
-		notes.forEach(note => note.stopNote());
-		notes.forEach(note => note.erase());
-		notes.length = 0;
+	function reset() {
+		runId++;
+		clearInterval(scheduler);
+		scheduler = null;
+		queue = [];
+		oscillators.forEach(oscillator => { try { oscillator.stop(); } catch (e) {} });
+		activeNotes.forEach(note => note.erase());
 		paused = true; pausedToggle();
-	};
-	
+	}
+
 	document.getElementById("title").onclick=play;
 	document.getElementById("tempoMinus").onclick=tempoMinus;
 	document.getElementById("tempoPlus").onclick=tempoPlus;
