@@ -1,6 +1,6 @@
 var Rudolph_the_Red_Nosed_Reindeer = [
 	{ "Harmony 2" : [
-		{ "n": "r", "d": 2/6, "l": "You know dasher and dancer ..." },
+		{ "n": "r", "d": 2/6 },
 		{ "n": "r", "d": 2 },
 
 		{ "n": "r", "d": 2/6 },
@@ -16,88 +16,88 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "a low", "d": 1/4 },
 		{ "n": "b low", "d": 1/2 },
 		
-		{ "n": "d", "d": 1/4, "l": "Rudolph, the red nosed reindeer" },
+		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 		{ "n": "d", "d": 1/2 },
 		{ "n": "d", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "Had a very shiny nose" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "And if you ever saw it" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/2 },
 		{ "n": "b low", "d": 1/4 },
 
-		{ "n": "c", "d": 1/2, "l": "You would even say it glows" },
+		{ "n": "c", "d": 1/2 },
 		{ "n": "b low", "d": 1/2 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "a low", "d": 1/2 },
 		{ "n": "a low", "d": 1/4 },
 		
-		{ "n": "d", "d": 1/4, "l": "All of the other reindeer" },
+		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 		{ "n": "d", "d": 1/2 },
 		{ "n": "d", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "Used to laugh and call him names" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "They never let poor Rudolph" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/2 },
 		{ "n": "b low", "d": 1/4 },
 
-		{ "n": "c", "d": 1/2, "l": "Join in any reindeer games" },
+		{ "n": "c", "d": 1/2 },
 		{ "n": "b low", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 
-		{ "n": "r", "d": 2, "l": "Then one foggy Christmas eve" },
+		{ "n": "r", "d": 2 },
 
-		{ "n": "r", "d": 2, "l": "Santa came to say" },
+		{ "n": "r", "d": 2 },
 
-		{ "n": "r", "d": 1, "l": "Rudolph with your nose so bright" },
+		{ "n": "r", "d": 1 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/2 },
 
-		{ "n": "e", "d": 1/4, "l": "Won't you guide my sleigh tonight" },
+		{ "n": "e", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 
-		{ "n": "d", "d": 1/4, "l": "Then how the reindeer loved him" },
+		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 		{ "n": "d", "d": 1/2 },
 		{ "n": "d", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "As they shouted out with glee" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "r", "d": 1, "l": "Rudolph the red nosed reindeer" },
+		{ "n": "r", "d": 1 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/2 },
 		{ "n": "b low", "d": 1/4 },
 
-		{ "n": "c", "d": 1/2, "l": "You'll go down in history" },
+		{ "n": "c", "d": 1/2 },
 		{ "n": "b low", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "r", "d": 1 },
 
 	]},
 	{ "Harmony 1" : [
-		{ "n": "r", "d": 2/6, "l": "You know dasher and dancer ..." },
+		{ "n": "r", "d": 2/6 },
 		{ "n": "c", "d": 3/6 },
 		{ "n": "d", "d": 3/6 },
 		{ "n": "c", "d": 3/6 },
@@ -119,7 +119,7 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "f#", "d": 1/8 },
 		{ "n": "f", "d": 1 },
 		
-		{ "n": "e", "d": 1/4, "l": "Rudolph, the red nosed reindeer" },
+		{ "n": "e", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -127,14 +127,14 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "e", "d": 1/2 },
 		{ "n": "e", "d": 1/4 },
 
-		{ "n": "e", "d": 1/2 + 1/4, "l": "Had a very shiny nose" },
+		{ "n": "e", "d": 1/2 + 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 
-		{ "n": "c", "d": 1/4, "l": "And if you ever saw it" },
+		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -142,13 +142,13 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "f", "d": 1/2 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "f", "d": 1/2, "l": "You would even say it glows" },
+		{ "n": "f", "d": 1/2 },
 		{ "n": "d#", "d": 1/2 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "c", "d": 1/2 },
 		{ "n": "c", "d": 1/4 },
 		
-		{ "n": "e", "d": 1/4, "l": "All of the other reindeer" },
+		{ "n": "e", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -156,14 +156,14 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "e", "d": 1/2 },
 		{ "n": "e", "d": 1/4 },
 
-		{ "n": "e", "d": 1/2 + 1/4, "l": "Used to laugh and call him names" },
+		{ "n": "e", "d": 1/2 + 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 
-		{ "n": "c", "d": 1/4, "l": "They never let poor Rudolph" },
+		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -171,7 +171,7 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "f", "d": 1/2 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "f", "d": 1/2, "l": "Join in any reindeer games" },
+		{ "n": "f", "d": 1/2 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -179,19 +179,19 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "f", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 
-		{ "n": "g", "d": 1/2, "l": "Then one foggy Christmas eve" },
+		{ "n": "g", "d": 1/2 },
 		{ "n": "f", "d": 1/2 },
 		{ "n": "r", "d": 1/2 + 1/4 + 1/8 },
 
-		{ "n": "e", "d": 1/8, "l": "Santa came to say" },
+		{ "n": "e", "d": 1/8 },
 		{ "n": "r", "d": 2 },
 
-		{ "n": "r", "d": 1, "l": "Rudolph with your nose so bright" },
+		{ "n": "r", "d": 1 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "f", "d": 1/2 },
 
-		{ "n": "g", "d": 1/4, "l": "Won't you guide my sleigh tonight" },
+		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -200,7 +200,7 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "b low", "d": 1/4 + 1/8 },
 		{ "n": "r", "d": 1/4 },
 
-		{ "n": "e", "d": 1/4, "l": "Then how the reindeer loved him" },
+		{ "n": "e", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -208,14 +208,14 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "e", "d": 1/2 },
 		{ "n": "e", "d": 1/4 },
 
-		{ "n": "e", "d": 1/2 + 1/4, "l": "As they shouted out with glee" },
+		{ "n": "e", "d": 1/2 + 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 
-		{ "n": "c", "d": 1/4, "l": "Rudolph the red nosed reindeer" },
+		{ "n": "c", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
 		{ "n": "b low", "d": 1/4 },
 		{ "n": "r", "d": 1/4 },
@@ -223,7 +223,7 @@ var Rudolph_the_Red_Nosed_Reindeer = [
 		{ "n": "f", "d": 1/2 },
 		{ "n": "f", "d": 1/4 },
 
-		{ "n": "f", "d": 1/2, "l": "You'll go down in history" },
+		{ "n": "f", "d": 1/2 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
 		{ "n": "r", "d": 1 },

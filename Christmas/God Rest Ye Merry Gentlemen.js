@@ -1,6 +1,6 @@
 var God_Rest_Ye_Merry_Gentlemen = [
 	{ "Harmony" : [
-		{ "n": "r", "d": 1/2, "l": "God rest ye merry gentlemen, let nothing you dismay" },
+		{ "n": "r", "d": 1/2 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -13,7 +13,7 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 + 1/4 },
 		
-		{ "n": "r", "d": 1/2, "l": "Remember Christ our savior was born on Christmas day" },
+		{ "n": "r", "d": 1/2 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -26,14 +26,14 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 + 1/4 },
 		
-		{ "n": "r", "d": 1/4, "l": "To save us all from Satan's pow'r when we were gone astray" },
+		{ "n": "r", "d": 1/4 },
 		{ "n": "e", "d": 1 },
 		{ "n": "a", "d": 1/2 },
 		{ "n": "f#", "d": 1/2 },
 		{ "n": "b low", "d": 1 },
 		{ "n": "d", "d": 1/2 },
 		
-		{ "n": "d", "d": 1/2, "l": "O tidings of comfort and joy" },
+		{ "n": "d", "d": 1/2 },
 		{ "n": "d", "d": 1/2 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
@@ -41,12 +41,12 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "d#", "d": 1/2 },
 		{ "n": "b low", "d": 1/2 },
 
-		{ "n": "e", "d": 1/8, "l": "comfort and joy" },
+		{ "n": "e", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "d", "d": 1/2 },
 
-		{ "n": "d", "d": 1/2, "l": "O tidings of comfort and joy" },
+		{ "n": "d", "d": 1/2 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },

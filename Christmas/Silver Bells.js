@@ -1,6 +1,6 @@
 var Silver_Bells = [
 	{ "Harmony 2" : [
-		{ "n": "r", "d": 1/4, "l": "City sidewalks busy sidewalks dressed in holiday style" },
+		{ "n": "r", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "a# low", "d": 1/8 },
@@ -12,14 +12,14 @@ var Silver_Bells = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 
-		{ "n": "d#", "d": 1/4, "l": "In the air there's a feeling of Christmas" },
+		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 		{ "n": "r", "d": 1/2 + 1/4},
 		{ "n": "r", "d": 1/2 + 1/4 },
 		{ "n": "r", "d": 1/2 },
 		
-		{ "n": "r", "d": 1/4, "l": "Children laughing people passing meeting smile after smile" },
+		{ "n": "r", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "a# low", "d": 1/8 },
@@ -31,7 +31,7 @@ var Silver_Bells = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 
-		{ "n": "d#", "d": 1/4, "l": "And on every street corner you'll hear" },
+		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 		{ "n": "r", "d": 1/2 },
@@ -40,29 +40,29 @@ var Silver_Bells = [
 		{ "n": "r", "d": 1/4 },
 		{ "n": "r", "d": 1/2 + 1/4 },
 
-		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4, "l": "Silver bells" },
+		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4 },
 		
-		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4, "l": "Silver bells" },
+		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4 },
 		
-		{ "n": "c", "d": 1/2 + 1/4, "l": "It's Christmas time in the city" },
+		{ "n": "c", "d": 1/2 + 1/4 },
 		{ "n": "d#", "d": 1/2 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 		{ "n": "r", "d": 1/2 + 1/4 },
 
-		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4, "l": "Ring-a-ling" },
+		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4 },
 
-		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4, "l": "hear them ring" },
+		{ "n": "r", "d": 1/2 + 1/4 + 1/2 + 1/4 },
 		
-		{ "n": "c", "d": 1/2 + 1/4, "l": "Soon it will be Christmas day" },
+		{ "n": "c", "d": 1/2 + 1/4 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d", "d": 1/2 + 1/4 + 1/2 + 1/4 },
 	]},
 	{ "Harmony 1" : [
-		{ "n": "g", "d": 1/8, "l": "City sidewalks busy sidewalks dressed in holiday style" },
+		{ "n": "g", "d": 1/8 },
 		{ "n": "d#", "d": 1/8 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "a# low", "d": 1/4 },
@@ -76,7 +76,7 @@ var Silver_Bells = [
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/2 },
 
-		{ "n": "g", "d": 1/4, "l": "In the air there's a feeling of Christmas" },
+		{ "n": "g", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c#", "d": 1/4 },
@@ -87,7 +87,7 @@ var Silver_Bells = [
 		{ "n": "a# low", "d": 1/2 + 1/4 },
 		{ "n": "r", "d": 1/4 },
 		
-		{ "n": "g", "d": 1/8, "l": "Children laughing people passing meeting smile after smile" },
+		{ "n": "g", "d": 1/8 },
 		{ "n": "d#", "d": 1/8 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "a# low", "d": 1/4 },
@@ -101,7 +101,7 @@ var Silver_Bells = [
 		{ "n": "d#", "d": 1/4 },
 		{ "n": "d#", "d": 1/2 },
 
-		{ "n": "g", "d": 1/4, "l": "And on every street corner you'll hear" },
+		{ "n": "g", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c#", "d": 1/4 },
@@ -114,15 +114,15 @@ var Silver_Bells = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 
-		{ "n": "a# low", "d": 1/8, "l": "Silver bells" },
+		{ "n": "a# low", "d": 1/8 },
 		{ "n": "c", "d": 1/8 },
 		{ "n": "d", "d": 1/2 + 1/2 + 1/4 },
 		
-		{ "n": "d#", "d": 1/8, "l": "Silver bells" },
+		{ "n": "d#", "d": 1/8 },
 		{ "n": "f", "d": 1/8 },
 		{ "n": "g", "d": 1/2 + 1/2 + 1/4 },
 		
-		{ "n": "f", "d": 1/4, "l": "It's Christmas time in the city" },
+		{ "n": "f", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "f", "d": 1/2 },
@@ -134,15 +134,15 @@ var Silver_Bells = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 
-		{ "n": "a# low", "d": 1/8, "l": "Ring-a-ling" },
+		{ "n": "a# low", "d": 1/8 },
 		{ "n": "c", "d": 1/8 },
 		{ "n": "d", "d": 1/2 + 1/2 + 1/4 },
 
-		{ "n": "d#", "d": 1/8, "l": "hear them ring" },
+		{ "n": "d#", "d": 1/8 },
 		{ "n": "f", "d": 1/8 },
 		{ "n": "g", "d": 1/2 + 1/2 + 1/4 },
 		
-		{ "n": "f", "d": 1/4, "l": "Soon it will be Christmas day" },
+		{ "n": "f", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "f", "d": 1/4 },

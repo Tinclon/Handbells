@@ -353,17 +353,8 @@ function Lyric(text, start, hold) {
 
 function Song(title, song, tempo, tempoBeat) {
 	// Songs with lyrics get a narrow column on the left for them
-	// Several parts usually carry copies of the same words, so follow just one: the Melody if it
-	// has lyrics, otherwise whichever part has the most.
-	let lyricPart = null, lyricCount = 0;
-	song.forEach(line => Object.entries(line).forEach(([part, notes]) => {
-		const count = Array.isArray(notes) ? notes.filter(note => note.l).length : 0;
-		if (count > (/^melody$/i.test(part) ? 0 : lyricCount)) {
-			lyricPart = part;
-			lyricCount = /^melody$/i.test(part) ? Infinity : count;
-		}
-	}));
-	const hasLyrics = lyricPart !== null;
+	// Lyrics ("l" on a note) belong to the Melody part only
+	const hasLyrics = song.some(line => Array.isArray(line.Melody) && line.Melody.some(note => note.l));
 	document.body.classList.toggle("has_lyrics", hasLyrics);
 	if (hasLyrics) {
 		const lyricGoal = document.createElement("div");
@@ -611,7 +602,7 @@ function Song(title, song, tempo, tempoBeat) {
 								notes.push(new Note((lineIndex * 1000) + noteIndex, note.n, Bells[note.n].color,
 									Bells[note.n].name, Bells[note.n].freq, ms, width, left, noteOffset));
 							}
-							if (note.l && part === lyricPart) {
+							if (note.l && part === "Melody") {
 								lyrics.push({ text: note.l, start: noteOffset });
 							}
 							noteOffset += ms;
