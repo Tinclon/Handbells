@@ -18,7 +18,7 @@
 				background-attachment: fixed;
 			}
 			body {
-				max-width: 1100px;
+				max-width: 1280px;
 				margin: 0 auto;
 				padding: 0 24px 72px;
 				color: #e8ecf4;
@@ -78,7 +78,7 @@
 			/* Song grid */
 			p {
 				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+				grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
 				gap: 12px;
 				margin: 0;
 			}
@@ -106,6 +106,17 @@
 				border-radius: 50%;
 				background: rgb(var(--c));
 				box-shadow: 0 0 10px rgba(var(--c), 0.7);
+			}
+			a::after {
+				content: attr(data-bells) " \1F514";
+				margin-left: auto;
+				flex: none;
+				padding: 2px 8px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.08);
+				color: #9aa4b8;
+				font-size: 0.75rem;
+				font-variant-numeric: tabular-nums;
 			}
 			a:hover {
 				transform: translateY(-2px);
@@ -146,14 +157,14 @@
 
 		<h3>Primary</h3>
 		<p>
-			<a href="./Primary/Follow the Prophet.html">Follow the Prophet</a>
-			<a href="./Primary/I Am a Child of God.html">I Am a Child of God</a>
-			<a href="./Primary/I Love to See the Temple.html">I Love to See the Temple</a>
-			<a href="./Primary/Love Is Spoken Here.html">Love Is Spoken Here</a>
-			<a href="./Primary/My Eternal Family.html">My Eternal Family</a>
-			<a href="./Primary/Nephi's Courage.html">Nephi's Courage</a>
-			<a href="./Primary/We'll Bring the World His Truth.html">We'll Bring the World His Truth</a>
-			<a href="./Primary/The Oxcart.html">The Oxcart</a>
+			<a data-bells="10" href="./Primary/Follow the Prophet.html">Follow the Prophet</a>
+			<a data-bells="11" href="./Primary/I Am a Child of God.html">I Am a Child of God</a>
+			<a data-bells="12" href="./Primary/I Love to See the Temple.html">I Love to See the Temple</a>
+			<a data-bells="10" href="./Primary/Love Is Spoken Here.html">Love Is Spoken Here</a>
+			<a data-bells="14" href="./Primary/My Eternal Family.html">My Eternal Family</a>
+			<a data-bells="14" href="./Primary/Nephi's Courage.html">Nephi's Courage</a>
+			<a data-bells="11" href="./Primary/We'll Bring the World His Truth.html">We'll Bring the World His Truth</a>
+			<a data-bells="7" href="./Primary/The Oxcart.html">The Oxcart</a>
 		</p>
 
 		<h3>Christmas</h3>
@@ -171,11 +182,11 @@
 		Far, Far Away on Judea's Plains
 		-->
 		<p>
-			<a href="./Christmas/Away in a Manger.html">Away in a Manger</a>
-			<a href="./Christmas/God Rest Ye Merry Gentlemen.html">God Rest Ye Merry Gentlemen</a>
-			<a href="./Christmas/Hark the Herald Angels Sing.html">Hark! the Herald Angels Sing</a>
-			<a href="./Christmas/I Heard the Bells on Christmas Day.html">I Heard the Bells on Christmas Day</a>
-			<a href="./Christmas/The First Noel.html">The First Noel</a>
+			<a data-bells="11" href="./Christmas/Away in a Manger.html">Away in a Manger</a>
+			<a data-bells="13" href="./Christmas/God Rest Ye Merry Gentlemen.html">God Rest Ye Merry Gentlemen</a>
+			<a data-bells="12" href="./Christmas/Hark the Herald Angels Sing.html">Hark! the Herald Angels Sing</a>
+			<a data-bells="15" href="./Christmas/I Heard the Bells on Christmas Day.html">I Heard the Bells on Christmas Day</a>
+			<a data-bells="11" href="./Christmas/The First Noel.html">The First Noel</a>
 		</p>
 
 		<h4>Children's Songbook</h4>
@@ -184,11 +195,11 @@
 		Away in a Manger
 		-->
 		<p>
-			<a href="./Christmas/Christmas Bells.html">Christmas Bells</a>
-			<a href="Christmas/Picture A Christmas.html">Picture A Christmas</a>
-			<a href="./Christmas/Stars Were Gleaming.html">Stars Were Gleaming</a>
-			<a href="./Christmas/The Nativity Song.html">The Nativity Song</a>
-			<a href="./Christmas/The Shepherd's Carol.html">The Shepherd's Carol</a>
+			<a data-bells="11" href="./Christmas/Christmas Bells.html">Christmas Bells</a>
+			<a data-bells="10" href="Christmas/Picture A Christmas.html">Picture A Christmas</a>
+			<a data-bells="10" href="./Christmas/Stars Were Gleaming.html">Stars Were Gleaming</a>
+			<a data-bells="9" href="./Christmas/The Nativity Song.html">The Nativity Song</a>
+			<a data-bells="8" href="./Christmas/The Shepherd's Carol.html">The Shepherd's Carol</a>
 		</p>
 
 		<h4>Other</h4>
@@ -197,27 +208,27 @@
 		O Come O Come Emmanuel
 		-->
 		<p>
-			<a href="./Christmas/We Three Kings.html">We Three Kings</a>
-			<a href="./Christmas/What Child Is This.html">What Child Is This</a>
+			<a data-bells="11" href="./Christmas/We Three Kings.html">We Three Kings</a>
+			<a data-bells="14" href="./Christmas/What Child Is This.html">What Child Is This</a>
 		</p>
 
 		<h3>Christmas (🎅)</h3>
 		<p>
-			<a href="./Christmas/Carol of the Bells.html">Carol of the Bells</a>
-			<a href="./Christmas/Jingle Bells.html">Jingle Bells</a>
-			<a href="./Christmas/Rudolph the Red-Nosed Reindeer.html">Rudolph the Red-Nosed Reindeer</a>
-			<a href="./Christmas/Silver Bells.html">Silver Bells</a>
+			<a data-bells="15" href="./Christmas/Carol of the Bells.html">Carol of the Bells</a>
+			<a data-bells="12" href="./Christmas/Jingle Bells.html">Jingle Bells</a>
+			<a data-bells="13" href="./Christmas/Rudolph the Red-Nosed Reindeer.html">Rudolph the Red-Nosed Reindeer</a>
+			<a data-bells="14" href="./Christmas/Silver Bells.html">Silver Bells</a>
 		</p>
 
 
 
 		<h3>Other</h3>
 		<p>
-			<a href="./Other/Gethsemane.html">Gethsemane</a>
+			<a data-bells="11" href="./Other/Gethsemane.html">Gethsemane</a>
 			<!-- TODO: My Own Sacred Grove - notes and timings still need work
-			<a href="./Other/My Own Sacred Grove.html">My Own Sacred Grove</a>
+			<a data-bells="7" href="./Other/My Own Sacred Grove.html">My Own Sacred Grove</a>
 			-->
-			<a href="./Other/O Canada.html">O Canada</a>
+			<a data-bells="11" href="./Other/O Canada.html">O Canada</a>
 		</p>
 
 	</body>

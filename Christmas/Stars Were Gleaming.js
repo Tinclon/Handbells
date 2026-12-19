@@ -1,79 +1,64 @@
 var Stars_Were_Gleaming = [
 	{ "Harmony" : [
-		// Stars were
-		{ "n": "r", "d": 1/4 },
+		{ "n": "r", "d": 1/4, "l": "Stars were" },
 
-		// gleaming, shepherds
-		{ "n": "b low", "d": 1/8 },
+		{ "n": "b low", "d": 1/8, "l": "gleaming, shepherds" },
 		{ "n": "c", "d": 1/8 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 
-		// dreaming and the
-		{ "n": "d", "d": 1/8 },
+		{ "n": "d", "d": 1/8, "l": "dreaming and the" },
 		{ "n": "e", "d": 1/8 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
 
-		// night was dark and
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "night was dark and" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 
-		// chill. Angel's
-		{ "n": "b low", "d": 1/2 },
+		{ "n": "b low", "d": 1/2, "l": "chill. Angel's" },
 		{ "n": "r", "d": 1/4 },
 
-		// story rang with
-		{ "n": "b low", "d": 1/8 },
+		{ "n": "b low", "d": 1/8, "l": "story rang with" },
 		{ "n": "c", "d": 1/8 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 
-		// glory shepherds
-		{ "n": "d", "d": 1/8 },
+		{ "n": "d", "d": 1/8, "l": "glory shepherds" },
 		{ "n": "e", "d": 1/8 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
 
-		// heard it on the
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "heard it on the" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 
-		// hill ah that
-		{ "n": "b low", "d": 1/2 },
+		{ "n": "b low", "d": 1/2, "l": "hill ah that" },
 		{ "n": "d", "d": 1/4 },
 
-		// singing hear it
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "singing hear it" },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "c", "d": 1/4 },
 
-		// ringin earthward
-		{ "n": "e", "d": 1/4 },
+		{ "n": "e", "d": 1/4, "l": "ringin earthward" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 
-		// winging Christmas
-		{ "n": "f#", "d": 1/4 },
+		{ "n": "f#", "d": 1/4, "l": "winging Christmas" },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 
-		// bringing hearken
-		{ "n": "e", "d": 1/4 },
+		{ "n": "e", "d": 1/4, "l": "bringing hearken" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 
-		// we can hear it
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "we can hear it" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 
-		// still
-		{ "n": "f#", "d": 1/4 },
+		{ "n": "f#", "d": 1/4, "l": "still" },
 		{ "n": "e", "d": 1/4 },
 
 	]},

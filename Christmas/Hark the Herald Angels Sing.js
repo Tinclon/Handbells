@@ -1,7 +1,6 @@
 var Hark_the_Herald_Angels_Sing = [
 	{ "Harmony" : [
-		// Hark the herald angels sing
-		{ "n": "r", "d": 1/4 },
+		{ "n": "r", "d": 1/4, "l": "Hark the herald angels sing" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 + 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -10,8 +9,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 
-		// Glory to the newborn King
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "Glory to the newborn King" },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },
@@ -19,8 +17,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 },
 
-		// Peace on earth and mercy mild
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Peace on earth and mercy mild" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 + 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -28,8 +25,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/2 },
 
-		// God and sinners reconciled
-		{ "n": "f#", "d": 1/4 },
+		{ "n": "f#", "d": 1/4, "l": "God and sinners reconciled" },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "d", "d": 1/4 + 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -37,8 +33,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "c#", "d": 1/4 },
 		{ "n": "r", "d": 1/2 },
 
-		// Joyful all ye nations rise
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Joyful all ye nations rise" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
@@ -47,8 +42,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		
-		// Join the triumph of the skies
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Join the triumph of the skies" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
@@ -57,8 +51,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "d", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },		
 		
-		// With the angelic host proclaim
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "With the angelic host proclaim" },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g#", "d": 1/4 },
 		{ "n": "g#", "d": 1/4 },
@@ -66,8 +59,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "e", "d": 1/4 },
 		{ "n": "a", "d": 1/2 },
 
-		// Christ is born in Bethlehem
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Christ is born in Bethlehem" },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/4 + 1/8 },
 		{ "n": "r", "d": 1/8 },
@@ -75,15 +67,13 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 },
 		
-		// Hark the herald angels sing
-		{ "n": "g", "d": 1/2 },
+		{ "n": "g", "d": 1/2, "l": "Hark the herald angels sing" },
 		{ "n": "g#", "d": 1/2 },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "a", "d": 1/2 },
 		
-		// Glory to the newborn King
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Glory to the newborn King" },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/4 + 1/8 },
 		{ "n": "r", "d": 1/8 },
@@ -93,8 +83,7 @@ var Hark_the_Herald_Angels_Sing = [
 		
 	]},
 	{ "Melody" : [
-		// Hark the herald angels sing
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Hark the herald angels sing" },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 + 1/8 },
 		{ "n": "f#", "d": 1/8 },
@@ -103,8 +92,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },
 
-		// Glory to the newborn King
-		{ "n": "d high", "d": 1/4 },
+		{ "n": "d high", "d": 1/4, "l": "Glory to the newborn King" },
 		{ "n": "d high", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 + 1/8 },
 		{ "n": "c high", "d": 1/8 },
@@ -112,8 +100,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/2 },
 
-		// Peace on earth and mercy mild
-		{ "n": "d", "d": 1/4 },
+		{ "n": "d", "d": 1/4, "l": "Peace on earth and mercy mild" },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 + 1/8 },
 		{ "n": "f#", "d": 1/8 },
@@ -122,8 +109,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },
 
-		// God and sinners reconciled
-		{ "n": "d high", "d": 1/4 },
+		{ "n": "d high", "d": 1/4, "l": "God and sinners reconciled" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "a", "d": 1/4 + 1/8 },
 		{ "n": "f#", "d": 1/8 },
@@ -131,8 +117,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "e", "d": 1/4 },
 		{ "n": "d", "d": 1/2 },
 
-		// Joyful all ye nations rise
-		{ "n": "d high", "d": 1/4 },
+		{ "n": "d high", "d": 1/4, "l": "Joyful all ye nations rise" },
 		{ "n": "d high", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
@@ -141,8 +126,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },
 		
-		// Join the triumph of the skies
-		{ "n": "d high", "d": 1/4 },
+		{ "n": "d high", "d": 1/4, "l": "Join the triumph of the skies" },
 		{ "n": "d high", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
@@ -151,8 +135,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },		
 		
-		// With the angelic host proclaim
-		{ "n": "e high", "d": 1/4 },
+		{ "n": "e high", "d": 1/4, "l": "With the angelic host proclaim" },
 		{ "n": "e high", "d": 1/4 },
 		{ "n": "e high", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 },
@@ -160,8 +143,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "c high", "d": 1/2 },
 
-		// Christ is born in Bethlehem
-		{ "n": "a", "d": 1/4 },
+		{ "n": "a", "d": 1/4, "l": "Christ is born in Bethlehem" },
 		{ "n": "b", "d": 1/8 },
 		{ "n": "c high", "d": 1/8 },
 		{ "n": "d high", "d": 1/4 + 1/8 },
@@ -170,8 +152,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/2 },
 		
-		// Hark the herald angels sing
-		{ "n": "e high", "d": 1/4 + 1/8 },
+		{ "n": "e high", "d": 1/4 + 1/8, "l": "Hark the herald angels sing" },
 		{ "n": "e high", "d": 1/8 },
 		{ "n": "e high", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 },
@@ -179,8 +160,7 @@ var Hark_the_Herald_Angels_Sing = [
 		{ "n": "b", "d": 1/4 },
 		{ "n": "c high", "d": 1/2 },
 		
-		// Glory to the newborn King
-		{ "n": "a", "d": 1/4 },
+		{ "n": "a", "d": 1/4, "l": "Glory to the newborn King" },
 		{ "n": "b", "d": 1/8 },
 		{ "n": "c high", "d": 1/8 },
 		{ "n": "d high", "d": 1/4 + 1/8 },

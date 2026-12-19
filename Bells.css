@@ -1,6 +1,9 @@
 /* Shared look: matches the All.html index page */
 :root {
 	color-scheme: dark;
+	--lyric-w: clamp(150px, 16vw, 240px);
+	--lane-x: 0%;                 /* where the note columns (and part names) start... */
+	--lane-w: 100%;               /* ...and how wide they are */
 	--ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
 	--glass: rgba(255, 255, 255, 0.035);
 	--glass-border: rgba(255, 255, 255, 0.34);
@@ -225,6 +228,45 @@ a:visited {
 	pointer-events:none;
 }
 
+/* Songs with lyrics: a narrow column on the left; the note lane shrinks to make room */
+.has_lyrics {
+	--lane-x: calc(2% + var(--lyric-w) + 14px);
+	--lane-w: calc(96% - var(--lyric-w) - 14px);
+}
+.has_lyrics .goal {
+	left: var(--lane-x);
+	width: var(--lane-w);
+}
+.lyric_goal {
+	position:absolute;
+	top:calc(55% - 12px);
+	left:2%;
+	width:var(--lyric-w);
+	height:120px;
+	border:3px solid rgba(255, 255, 255, 0.22);
+	border-radius:45px;
+	background:rgba(255, 255, 255, 0.025);
+	pointer-events:none;
+}
+.lyric {
+	position:absolute;
+	top:0;
+	height:100px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	box-sizing:border-box;
+	padding:0 18px;
+	text-align:center;
+	line-height:1.15;
+	font-family:var(--ui-font);
+	font-weight:600;
+	color:#f4f8ff;
+	text-shadow:0 2px 8px rgba(0, 0, 0, 0.7);
+	will-change:translate,opacity;
+	pointer-events:none;
+}
+
 /* Goal bar: where a note should be played */
 .goal {
 	display:block;
@@ -265,6 +307,23 @@ a:visited {
 	padding:2px 12px;
 	box-shadow:0 4px 12px rgba(0, 0, 0, 0.4);
 	transition:transform 0.15s ease;
+}
+.bell_input {
+	font:inherit;
+	letter-spacing:inherit;
+	color:#fff;
+	text-shadow:none;
+	background:rgba(0, 0, 0, 0.45);
+	border:1px solid rgba(255, 255, 255, 0.6);
+	border-radius:10px;
+	padding:0 8px;
+	height:22px;
+	min-width:0;
+	outline:none;
+}
+.bell_input:focus {
+	border-color:#fff;
+	box-shadow:0 0 0 2px rgba(255, 255, 255, 0.25);
 }
 .bell:hover {
 	transform:translateY(-2px);
@@ -370,8 +429,11 @@ and (max-device-width : 1024px)  {
 		line-height:60px;
 		font-size:44px;
 	}
-	.goal {
+	.goal, .lyric_goal {
 		top:calc(55% - 12px);
 		height:80px;
+	}
+	.lyric {
+		height:60px;
 	}
 }

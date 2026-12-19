@@ -1,7 +1,6 @@
 var Christmas_Bells = [
 	{ "Harmony" : [
-		// Christmas bells are ringing
-		{ "n": "g", "d": 1/8 },
+		{ "n": "g", "d": 1/8, "l": "Christmas bells are ringing" },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "g", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -14,8 +13,7 @@ var Christmas_Bells = [
 		{ "n": "g", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
 		
-		// Hear what they say to you
-		{ "n": "a", "d": 1/8 },
+		{ "n": "a", "d": 1/8, "l": "Hear what they say to you" },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -28,8 +26,7 @@ var Christmas_Bells = [
 		{ "n": "g", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
 		
-		// Jesus is born
-		{ "n": "a", "d": 1/8 },
+		{ "n": "a", "d": 1/8, "l": "Jesus is born" },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -41,8 +38,7 @@ var Christmas_Bells = [
 		{ "n": "g", "d": 1/8 },
 		{ "n": "a low", "d": 1/8 },
 		
-		// In Bethlehem
-		{ "n": "e", "d": 1/8 },
+		{ "n": "e", "d": 1/8, "l": "In Bethlehem" },
 		{ "n": "f#", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "g", "d": 1/8 },
@@ -54,8 +50,7 @@ var Christmas_Bells = [
 		{ "n": "g", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
 
-		// in Bethlehem
-		{ "n": "g", "d": 1/8 },
+		{ "n": "g", "d": 1/8, "l": "in Bethlehem" },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
 		{ "n": "d", "d": 1/8 },
@@ -72,16 +67,14 @@ var Christmas_Bells = [
 	]},
 	
 	{ "Melody" : [
-		// Christmas bells are ringing
-		{ "n": "b", "d": 1/4 },
+		{ "n": "b", "d": 1/4, "l": "Christmas bells are ringing" },
 		{ "n": "b", "d": 1/4 },
 		{ "n": "a", "d": 1/8 },
 		{ "n": "b", "d": 1/8 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "d", "d": 1/2 },
 		
-		// Hear what they say to you
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "Hear what they say to you" },
 		{ "n": "f#", "d": 1/8 },
 		{ "n": "g", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
@@ -90,8 +83,7 @@ var Christmas_Bells = [
 		{ "n": "d", "d": 1/16 },
 		{ "n": "d", "d": 1/2 },
 		
-		// Jesus is born
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "Jesus is born" },
 		{ "n": "f#", "d": 1/8 },
 		{ "n": "g", "d": 1/8 },
 		{ "n": "a", "d": 1/8 },
@@ -99,15 +91,13 @@ var Christmas_Bells = [
 		{ "n": "g", "d": 1/4 },
 		{ "n": "e", "d": 1/4 + 1/8 },
 		
-		// In Bethlehem
-		{ "n": "c", "d": 1/8 },
+		{ "n": "c", "d": 1/8, "l": "In Bethlehem" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 },
 
-		// in Bethlehem
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "in Bethlehem" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -116,8 +106,7 @@ var Christmas_Bells = [
 	]},
 	
 	{ "Descant" : [
-		// Christmas bells, ringing, singing
-		{ "n": "r", "d": 1/2 + 1/4 },
+		{ "n": "r", "d": 1/2 + 1/4, "l": "Christmas bells, ringing, singing" },
 		{ "n": "g", "d": 1/4 + 1/8 },
 		{ "n": "b", "d": 1/8 },
 		{ "n": "d high", "d": 1/4 },
@@ -126,8 +115,7 @@ var Christmas_Bells = [
 		{ "n": "b", "d": 1/2 },
 		{ "n": "d high", "d": 1/4 },
 		
-		// Jesus is born, is born
-		{ "n": "e high", "d": 1/4 },
+		{ "n": "e high", "d": 1/4, "l": "Jesus is born, is born" },
 		{ "n": "d high", "d": 1/4 + 1/8 },
 		{ "n": "c high", "d": 1/8 },
 		{ "n": "b", "d": 1/2 },
@@ -135,14 +123,12 @@ var Christmas_Bells = [
 		{ "n": "a", "d": 1/4 },
 		{ "n": "d high", "d": 1/4 + 1/8 },
 		
-		// in Bethlehem
-		{ "n": "c high", "d": 1/8 },
+		{ "n": "c high", "d": 1/8, "l": "in Bethlehem" },
 		{ "n": "b", "d": 1/4 + 1/8 },
 		{ "n": "c high", "d": 1/8 },
 		{ "n": "d high", "d": 1/4 },
 		
-		// born in Bethlehem
-		{ "n": "d high", "d": 1/4 },
+		{ "n": "d high", "d": 1/4, "l": "born in Bethlehem" },
 		{ "n": "c high", "d": 1/4 + 1/8 },
 		{ "n": "d high", "d": 1/8 },
 		{ "n": "b", "d": 1/4 + 1/8 },

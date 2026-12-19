@@ -1,7 +1,6 @@
 var God_Rest_Ye_Merry_Gentlemen = [
 	{ "Harmony" : [
-		// God rest ye merry gentlemen, let nothing you dismay
-		{ "n": "r", "d": 1/2 },
+		{ "n": "r", "d": 1/2, "l": "God rest ye merry gentlemen, let nothing you dismay" },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -14,8 +13,7 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 + 1/4 },
 		
-		// Remember Christ our savior was born on Christmas day
-		{ "n": "r", "d": 1/2 },
+		{ "n": "r", "d": 1/2, "l": "Remember Christ our savior was born on Christmas day" },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
@@ -28,16 +26,14 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/2 + 1/4 },
 		
-		// To save us all from Satan's pow'r when we were gone astray
-		{ "n": "r", "d": 1/4 },
+		{ "n": "r", "d": 1/4, "l": "To save us all from Satan's pow'r when we were gone astray" },
 		{ "n": "e", "d": 1 },
 		{ "n": "a", "d": 1/2 },
 		{ "n": "f#", "d": 1/2 },
 		{ "n": "b low", "d": 1 },
 		{ "n": "d", "d": 1/2 },
 		
-		// O tidings of comfort and joy
-		{ "n": "d", "d": 1/2 },
+		{ "n": "d", "d": 1/2, "l": "O tidings of comfort and joy" },
 		{ "n": "d", "d": 1/2 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "d", "d": 1/4 },
@@ -45,14 +41,12 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "d#", "d": 1/2 },
 		{ "n": "b low", "d": 1/2 },
 
-		// comfort and joy
-		{ "n": "e", "d": 1/8 },
+		{ "n": "e", "d": 1/8, "l": "comfort and joy" },
 		{ "n": "d", "d": 1/8 },
 		{ "n": "c", "d": 1/4 },
 		{ "n": "d", "d": 1/2 },
 
-		// O tidings of comfort and joy
-		{ "n": "d", "d": 1/2 },
+		{ "n": "d", "d": 1/2, "l": "O tidings of comfort and joy" },
 		{ "n": "d", "d": 1/4 },
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "g", "d": 1/4 },
@@ -66,24 +60,7 @@ var God_Rest_Ye_Merry_Gentlemen = [
 
 	]},
 	{ "Melody" : [
-		// God rest ye merry gentlemen, let nothing you dismay
-		{ "n": "e", "d": 1/4 },
-		{ "n": "e", "d": 1/4 },
-		{ "n": "b", "d": 1/4 },
-		{ "n": "b", "d": 1/4 },
-		{ "n": "a", "d": 1/4 },
-		{ "n": "g", "d": 1/4 },
-		{ "n": "f#", "d": 1/4 },
-		{ "n": "e", "d": 1/4 },
-		{ "n": "d", "d": 1/4 },
-		{ "n": "e", "d": 1/4 },
-		{ "n": "f#", "d": 1/4 },
-		{ "n": "g", "d": 1/4 },
-		{ "n": "a", "d": 1/4 },
-		{ "n": "b", "d": 1/2 + 1/4 },
-		
-		// Remember Christ our savior was born on Christmas day
-		{ "n": "e", "d": 1/4 },
+		{ "n": "e", "d": 1/4, "l": "God rest ye merry gentlemen, let nothing you dismay" },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
@@ -98,8 +75,22 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/2 + 1/4 },
 		
-		// To save us all from Satan's pow'r when we were gone astray
+		{ "n": "e", "d": 1/4, "l": "Remember Christ our savior was born on Christmas day" },
+		{ "n": "e", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
+		{ "n": "b", "d": 1/4 },
+		{ "n": "a", "d": 1/4 },
+		{ "n": "g", "d": 1/4 },
+		{ "n": "f#", "d": 1/4 },
+		{ "n": "e", "d": 1/4 },
+		{ "n": "d", "d": 1/4 },
+		{ "n": "e", "d": 1/4 },
+		{ "n": "f#", "d": 1/4 },
+		{ "n": "g", "d": 1/4 },
+		{ "n": "a", "d": 1/4 },
+		{ "n": "b", "d": 1/2 + 1/4 },
+		
+		{ "n": "b", "d": 1/4, "l": "To save us all from Satan's pow'r when we were gone astray" },
 		{ "n": "c high", "d": 1/4 },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
@@ -114,8 +105,7 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "g", "d": 1/4 },
 		{ "n": "a", "d": 1/2 },
 		
-		// O tidings of comfort and joy
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "O tidings of comfort and joy" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/2 },
 		{ "n": "c high", "d": 1/4 },
@@ -126,14 +116,12 @@ var God_Rest_Ye_Merry_Gentlemen = [
 		{ "n": "f#", "d": 1/4 },
 		{ "n": "e", "d": 1/2 },
 
-		// comfort and joy
-		{ "n": "g", "d": 1/8 },
+		{ "n": "g", "d": 1/8, "l": "comfort and joy" },
 		{ "n": "f#", "d": 1/8 },
 		{ "n": "e", "d": 1/4 },
 		{ "n": "a", "d": 1/2 },
 
-		// O tidings of comfort and joy
-		{ "n": "g", "d": 1/4 },
+		{ "n": "g", "d": 1/4, "l": "O tidings of comfort and joy" },
 		{ "n": "a", "d": 1/4 },
 		{ "n": "b", "d": 1/4 },
 		{ "n": "c high", "d": 1/4 },

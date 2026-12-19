@@ -36,6 +36,7 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 const FALL_MS = 3500;
 const HIT_MS = 1575;
 const TICK_MS = 25;
+const LYRIC_HOLD_MS = 4000;      // longest a lyric lingers after landing
 
 // ---------------------------------------------------------------------------
 // "Hit" effects: extra visual cues when a note reaches the goal bar.
@@ -294,8 +295,83 @@ function Note(id, tone, color, name, freq, duration, width, left, start) {
 	};
 }
 
+// A lyric falls down the lyrics column and lands in its goal box at the same moment as
+// the note it is attached to (`"l"` in the song data). It then stays put until the next
+// lyric lands, so a phrase stays readable for as long as it is being played.
+// start: ms into the song at which it appears at the top; hold: ms it stays after landing.
+function Lyric(text, start, hold) {
+	this.start = start;
+	this.length = HIT_MS + hold;     // total life on screen (Note's is FALL_MS)
+	this.element = null;
+	this.animation = null;
+
+	this.spawn = () => {
+		const goal = document.getElementById("lyric_goal");
+		const rect = goal.getBoundingClientRect();
+
+		const lyric = document.createElement("div");
+		lyric.setAttribute("class", "lyric");
+		lyric.setAttribute("style",
+			`left:${rect.left + goal.clientLeft}px;width:${goal.clientWidth}px;` +
+			`font-size:${text.length <= 10 ? 34 : text.length <= 24 ? 26 : text.length <= 40 ? 20 : 17}px;`);
+		lyric.textContent = text;
+		document.getElementById("canvas").appendChild(lyric);
+		this.element = lyric;
+
+		const h = document.documentElement.clientHeight;
+		const at = y => `0 ${y}px`;
+		const fade = Math.min(250, hold / 2);
+		const D = this.length;
+		this.animation = lyric.animate([
+			{ offset: 0, opacity: 0.5, translate: at(-100) },
+			{ offset: (HIT_MS * 0.4 / 0.45) / D, opacity: 0.5, translate: at(h * 0.40) },
+			{ offset: HIT_MS / D, opacity: 1.0, translate: at(h * 0.55) },
+			{ offset: (D - fade) / D, opacity: 1.0, translate: at(h * 0.55) },
+			{ offset: 1, opacity: 0.0, translate: at(h * 0.55) },
+		], { duration: D, easing: "linear", fill: "forwards" });
+		this.animation.onfinish = this.erase;
+		this.sync();
+		activeNotes.add(this);
+	};
+
+	this.sync = () => {
+		if (this.animation) {
+			this.animation.currentTime = songTimeMs() - this.start;
+			paused ? this.animation.pause() : this.animation.play();
+		}
+	};
+
+	this.pause = () => this.animation && this.animation.pause();
+
+	this.erase = () => {
+		activeNotes.delete(this);
+		this.animation && this.animation.cancel();
+		this.element && this.element.remove();
+	};
+}
+
 
 function Song(title, song, tempo, tempoBeat) {
+	// Songs with lyrics get a narrow column on the left for them
+	// Several parts usually carry copies of the same words, so follow just one: the Melody if it
+	// has lyrics, otherwise whichever part has the most.
+	let lyricPart = null, lyricCount = 0;
+	song.forEach(line => Object.entries(line).forEach(([part, notes]) => {
+		const count = Array.isArray(notes) ? notes.filter(note => note.l).length : 0;
+		if (count > (/^melody$/i.test(part) ? 0 : lyricCount)) {
+			lyricPart = part;
+			lyricCount = /^melody$/i.test(part) ? Infinity : count;
+		}
+	}));
+	const hasLyrics = lyricPart !== null;
+	document.body.classList.toggle("has_lyrics", hasLyrics);
+	if (hasLyrics) {
+		const lyricGoal = document.createElement("div");
+		lyricGoal.setAttribute("id", "lyric_goal");
+		lyricGoal.setAttribute("class", "lyric_goal");
+		document.getElementById("canvas").appendChild(lyricGoal);
+	}
+
 	document.getElementById("title").innerHTML = `${bell}&nbsp;&nbsp;&nbsp;&nbsp;${title}&nbsp;&nbsp;&nbsp;&nbsp;${bell}`;
 
 	const backAnchor = document.createElement("a");
@@ -346,12 +422,43 @@ function Song(title, song, tempo, tempoBeat) {
 	const getBellDescription = Bell => `${Bell.toUpperCase()}${Bells[Bell].name ? ` - ${Bells[Bell].name}` : ""}`
 		+ (showRecurrence ? ` - ${cross}` + recurrence[Bell] : "");
 
+	// Edit a bell's name in place: the pill turns into a small text box.
+	// Enter or clicking away saves; Escape cancels.
 	const setBellName = e => {
-		const Bell = e.target.id;
-		Bells[Bell].name = prompt("Name:", Bells[Bell].name || "") ?? Bells[Bell].name;
-		e.target.innerHTML = getBellDescription(Bell);
+		const pill = e.currentTarget;
+		if (pill.querySelector("input")) return;
+		const Bell = pill.id;
 
-		localStorage.setItem(Bell, Bells[Bell].name);
+		const input = document.createElement("input");
+		input.type = "text";
+		input.className = "bell_input";
+		input.value = Bells[Bell].name || "";
+		input.placeholder = "name";
+		input.maxLength = 40;
+		input.size = Math.max(6, input.value.length + 1);
+		input.oninput = () => input.size = Math.max(6, input.value.length + 1);
+
+		pill.textContent = `${Bell.toUpperCase()} - `;
+		pill.appendChild(input);
+		input.focus();
+		input.select();
+
+		let done = false;
+		const finish = save => {
+			if (done) return;
+			done = true;
+			if (save) {
+				Bells[Bell].name = input.value.trim();
+				localStorage.setItem(Bell, Bells[Bell].name);
+			}
+			pill.innerHTML = getBellDescription(Bell);
+		};
+		input.onkeydown = ev => {
+			if (ev.key === "Enter") finish(true);
+			else if (ev.key === "Escape") finish(false);
+			ev.stopPropagation();
+		};
+		input.onblur = () => finish(true);
 	};
 
 	const clearBellGuide = () => {
@@ -392,7 +499,8 @@ function Song(title, song, tempo, tempoBeat) {
 			if (line.hasOwnProperty(part)) {
 				const thisPart = document.createElement("div");
 				thisPart.setAttribute("class", "part");
-				thisPart.setAttribute("style", `min-width:${(100 / lines)}%;left:${((100 / lines) * lineIndex)}%;`);
+				thisPart.setAttribute("style",
+					`min-width:calc(var(--lane-w) / ${lines});left:calc(var(--lane-x) + var(--lane-w) * ${lineIndex / lines});`);
 				
 				const title = document.createElement("div");
 				title.setAttribute("id", `part_${part}`);
@@ -489,6 +597,7 @@ function Song(title, song, tempo, tempoBeat) {
 	const buildQueue = () => {
 		const lines = song.length;
 		const notes = [];
+		const lyrics = [];
 		song.forEach((line, lineIndex) => {
 			let noteOffset = 250;
 			const width = 90 / lines;
@@ -502,12 +611,25 @@ function Song(title, song, tempo, tempoBeat) {
 								notes.push(new Note((lineIndex * 1000) + noteIndex, note.n, Bells[note.n].color,
 									Bells[note.n].name, Bells[note.n].freq, ms, width, left, noteOffset));
 							}
+							if (note.l && part === lyricPart) {
+								lyrics.push({ text: note.l, start: noteOffset });
+							}
 							noteOffset += ms;
 						});
 					}
 				}
 			}
 		});
+
+		// Each lyric stays until the next (different) one lands, within reason
+		lyrics.sort((a, b) => a.start - b.start);
+		const shown = lyrics.filter((l, i) => i === 0 || l.start !== lyrics[i - 1].start || l.text !== lyrics[i - 1].text);
+		shown.forEach((l, i) => {
+			const next = shown.slice(i + 1).find(n => n.start > l.start + 1);
+			const hold = Math.max(300, Math.min(next ? next.start - l.start : LYRIC_HOLD_MS, LYRIC_HOLD_MS));
+			notes.push(new Lyric(l.text, l.start, hold));
+		});
+
 		return notes.sort((a, b) => a.start - b.start);
 	};
 
@@ -516,7 +638,7 @@ function Song(title, song, tempo, tempoBeat) {
 		const now = songTimeMs();
 		while (queue.length && queue[0].start <= now) {
 			const note = queue.shift();
-			if (now - note.start < FALL_MS) {
+			if (now - note.start < (note.length || FALL_MS)) {
 				note.spawn();
 			}
 		}
